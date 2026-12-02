@@ -607,7 +607,7 @@ from hand-picking.
 
 **Agreement between people.** People are the reference, so their own agreement is measured: some
 share of runs is labeled by two people, and their labels fill an **agreement table**. It has the
-shape of a confusion matrix, but neither labeler is the reference, so it has no catch rate, only
+shape of a confusion matrix, but neither person is the reference, so it has no catch rate, only
 agreement. Two people who agree on 90 of 100 runs can have this one:
 
 | | B fails | B passes |

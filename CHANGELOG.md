@@ -6,6 +6,11 @@ and versions follow [Semantic Versioning](https://semver.org/) as described in
 
 ## Unreleased
 
+- **Terms in step with aot-grader and the Effective Agent Evals guide.** The [terms](docs/estimators.md#terms)
+  add run, trace, code check, human grader, labeling standard and ruling. A grader is now any source
+  of a verdict, a person included, and "the graders" in the roles are human graders; a judge is never
+  a person. Prose only: no stored field, flag or skill name changes (`labeller` stays).
+
 ## 2.1.0 — 2026-11-20
 
 - **Confusion matrices.** The docs read every grader through its 2×2 table against people's
