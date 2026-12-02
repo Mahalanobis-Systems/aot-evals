@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/) as described in
 
 ## Unreleased
 
+## 2.1.1 — 2026-12-02
+
 - **Terms in step with aot-grader and the Effective Agent Evals guide.** The [terms](docs/estimators.md#terms)
   add run, trace, code check, human grader, labeling standard and ruling. A grader is now any source
   of a verdict, a person included, and "the graders" in the roles are human graders; a judge is never
