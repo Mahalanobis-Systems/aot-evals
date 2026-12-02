@@ -98,9 +98,9 @@ flagged subset [False success].
 **Finding.** The consensus procedure: replace "rate quality 1–10" with
 binary pass/fail on named criteria, one judge per failure mode ("the
 difference between 3 and 4 is subjective") [Hamel judge, Hamel FAQ]; build
-each judge from one domain expert's labelled critiques and report
+each judge from one domain expert's labeled critiques and report
 true-positive and true-negative rates, not raw agreement (a judge that always
-says pass still "agrees" 95% of the time); plan 100–200 labelled examples per
+says pass still "agrees" 95% of the time); plan 100–200 labeled examples per
 failure mode, since below about 60 the intervals are too wide [Hamel judge,
 Hamel FAQ]. Use pairwise comparison with position swapping for "better or
 worse than before" (position bias is 50–70% without the swap) and a
@@ -143,7 +143,7 @@ several are cited in more than one.
   Compares the database state at the end with the annotated goal state;
   introduced pass^k; gpt-4o <50% success and pass^8 <25% on retail.
 - **[AgentRewardBench]** 2025-04-11, rev. 2025-10. https://arxiv.org/abs/2504.08942.
-  1,302 expert-labelled trajectories; rule-based evaluation "tends to
+  1,302 expert-labeled trajectories; rule-based evaluation "tends to
   underreport the success rate"; no single LLM judge best everywhere.
 - **[ABC checklist]** "Establishing Best Practices for Building Rigorous
   Agentic Benchmarks", 2025-07-03. https://arxiv.org/abs/2507.02825. Task

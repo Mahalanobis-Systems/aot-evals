@@ -102,7 +102,7 @@ comes up.
 
 `start` asks the owner its three questions on the first run and, after that, says where every eval
 stands and who has the next step. The `report` skill writes an HTML diagnostic from report.json for
-anyone who asks. Below, **graders** is short for the people who know what good looks like.
+anyone who asks. Below, **graders** is short for human graders, the people who know what good looks like ([terms](estimators.md#terms)).
 
 ---
 

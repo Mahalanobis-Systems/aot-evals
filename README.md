@@ -90,7 +90,7 @@ Three groups of people take part, usually at the same time:
 | Who | What they do | Where |
 |---|---|---|
 | **The owner** (a product owner or team lead) | Says what the agent is for, which mistakes cost the most, and what a change has to show before it ships. | `/aot-evals:start` asks them, in about five minutes. |
-| **Engineering** | Wires the agent up to run safely and repeatably, builds test cases from real traffic and a check for each way it can fail, runs the baseline, and tries changes. | `/aot-evals:build` |
+| **Engineering** | Wires the agent up to run safely and repeatably, builds cases from real traffic and a check for each way it can fail, runs the baseline, and tries changes. | `/aot-evals:build` |
 | **The people who know what good looks like** (experts, support staff, end users) | Label whole runs pass or fail, settle disagreements, and write the rules that AI judges then learn. | `/aot-evals:judge` and the grader application, `aot-evals serve` |
 
 Anyone can run `/aot-evals:start` to see where each eval stands and what's next.

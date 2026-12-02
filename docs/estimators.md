@@ -80,7 +80,9 @@ comes from, the last column gives the standard name, so the sources can be read 
 
 | Term | Meaning | Standard term |
 |---|---|---|
-| **case** | One request, with what's needed to run it and grade the result | sampled unit |
+| **case** | One request, with what's needed to run it (the request and the world it starts in) and grade the result (the expected answer or end state) | sampled unit |
+| **run** | One version of the agent on one case, once | |
+| **trace** | The record of what the live agent did on a real request, kept in an observability platform. It can't be re-run, but it can become a case | |
 | **frame** | The list cases are drawn from, such as last month's production traces | sampling frame |
 | **pool** | Which of two separate sets a case belongs to: the quality set or the bug-finding set | |
 | **quality set** | Cases drawn at random from the frame, use case by use case. The only cases that count toward θ̂ | stratified probability sample |
@@ -135,10 +137,12 @@ decision against the truth ([statistics §4.1](statistics.md#41-case-counts-come
 | Term | Meaning | Standard term |
 |---|---|---|
 | **failure mode** | One way a run can go wrong, such as breaking the refund policy | outcome definition |
-| **check** | The yes-or-no test that grades one failure mode: code, or a judge | measurement instrument |
-| **judge** | A check made of a model that reads the run | automated rater |
-| **grader** | Whatever produces a verdict: a check, a judge, or the eval as a whole | rater |
-| **label** | A person's verdict on a whole run. Graders are measured against labels | reference standard |
+| **check** | The yes-or-no test that grades one failure mode: a **code check**, or a judge | measurement instrument |
+| **judge** | A check made of a model that reads the run. Never a person | automated rater |
+| **grader** | Whatever produces a verdict: a check, a judge, a person, or the eval as a whole. A person who grades is a **human grader**, and in the roles **the graders** are the people who know what good looks like | rater |
+| **label** | A person's verdict on a whole run. Checks, judges and the eval as a whole are measured against labels | reference standard |
+| **labeling standard** | The written rules people follow when they label | codebook, annotation guidelines |
+| **ruling** | How a disagreement between people's labels is settled | adjudication |
 | **catch rate** | TP ÷ (TP + FN): of the runs a person fails, the share the grader fails | sensitivity, recall, true positive rate |
 | **clean pass rate** | TN ÷ (TN + FP): of the runs a person passes, the share the grader passes | specificity, true negative rate |
 | **labels per kind** | A confusion matrix's column totals: runs a person failed (TP + FN), which measure the catch rate, and runs a person passed (FP + TN), which measure the clean pass rate | |
