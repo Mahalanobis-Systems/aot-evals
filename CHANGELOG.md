@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/) as described in
 
 ## Unreleased
 
+## 2.2.0 — 2026-12-03
+
 - **Labels from people outside the team.** `grader export` draws runs and writes them as packets with
   nothing in them that gives the answer or the case away; `grader import` brings the labels back into
   `labels/runs.jsonl`. `labels/task.yaml` says what else to ask, and `env/views.yaml` how to show the
