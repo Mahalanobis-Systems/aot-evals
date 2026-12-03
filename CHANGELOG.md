@@ -6,6 +6,11 @@ and versions follow [Semantic Versioning](https://semver.org/) as described in
 
 ## Unreleased
 
+- **Labels from people outside the team.** `grader export` draws runs and writes them as packets with
+  nothing in them that gives the answer or the case away; `grader import` brings the labels back into
+  `labels/runs.jsonl`. `labels/task.yaml` says what else to ask, and `env/views.yaml` how to show the
+  world. Both are optional, and nothing is sent anywhere.
+
 ## 2.1.1 — 2026-12-02
 
 - **Terms in step with aot-grader and the Effective Agent Evals guide.** The [terms](docs/estimators.md#terms)

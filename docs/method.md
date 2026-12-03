@@ -573,6 +573,22 @@ measured. Its overview shows the eval's spec, its baseline and latest candidate,
 people, and per use case its cases, labeled runs and catch and clean pass rates. The engineering
 inbox lists what only engineering can do.
 
+**Labels from people outside the team** (`grader`). `grader export` draws runs at random, from those
+nobody has labeled and no batch holds, and writes
+one packet per run under `data/grader/<batch>/` (ignored by git): the request, the answer, the world
+before and after, and the standard. Never the expected state, a verdict, the use case, the run or
+case id. It refuses a run that holds a secret, a name listed in `env/private-names.txt`, or its own
+id. Each packet's inclusion probability, its dev or holdout split and an opaque case and cluster
+token are in `manifest.json`, with the batch's `purpose`: `calibration` (the default: labels that hold
+the checks and judges to people) or `candidate` (labels on a change's runs, chosen with `--run`). aot-grader
+files the batch by it for the owner; no packet carries it. `--kind assessment` and `--kind gold` export runs whose answer is
+settled, with a key, to test graders; their labels are never imported. `grader import` reads
+`labels.jsonl` (one `aot-grader/label@1` per line, the grader a pseudonym) into `labels/runs.jsonl`,
+with personal data in the note redacted, rulings into `labels/rulings.jsonl`, and everything else a person answered into
+`labels/grader/<batch>.jsonl`. `labels/task.yaml` adds questions to pass or fail (people see the
+options, never what each is worth), and `env/views.yaml` says how to draw the world, which documents
+to show and which key is the world's call log. Schemas: [references/grader/](../references/grader/).
+
 ---
 
 ## 8. Runs and comparability
@@ -672,6 +688,7 @@ when the agent has several evals), and `--evals PATH`. Every command logs itself
 | `ops [--run ID \| --export ID --field K=V]` | decision rule | engineering | the operational sweep (cost per success, latency p50/p90, errors) against the spec's constraints per use case |
 | `components [--json]` | all | anyone | the optimization loop's components grouped by part, each with its state and who builds it |
 | `serve [--open] [--host H] [--port P]` | measurement | graders | the grader application for one eval |
+| `grader export\|import` | measurement | engineering | writes runs as packets for people outside the team to label, and imports their labels (§7) |
 | `agreement [label queue\|page\|import\|add\|status] [rule] [regrade]` | measurement | graders | whole-run labels, rulings, re-grading, and the eval held to people (`report/agreement.json`) |
 | `label queue\|page\|import\|add\|status --judge ID` | measurement | graders | labels per judge |
 | `calibrate --judge ID [--dry-run] [--cached-only]` | measurement | graders | catch and clean pass rates per backend, on the judge's labels |
