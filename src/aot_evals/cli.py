@@ -13,6 +13,7 @@
     aot-evals run --purpose P [--k N]   smoke, baseline and candidate runs (k from measurement.trials)
     aot-evals build [--run]             drafts, the checklist per eval and part, then the baselines
     aot-evals serve [--open]            the grader application: label runs, rule, triage, rules, judges
+    aot-evals grader export|import      runs as packets for outside labellers, and their labels back
     aot-evals components [--json]       the optimization loop's components, by part, as a checklist
     aot-evals label queue|page|import|add|status   human labels per judge (page: label in a browser)
     aot-evals calibrate --judge ID      catch and clean pass rates per backend, on the labels
@@ -443,6 +444,22 @@ def cmd_serve(args) -> int:
     # one eval at a time: --eval, or the agent's only eval (docs/method.md)
     serve_mod.serve(_target(args), host=args.host, port=args.port, open_browser=args.open)
     return 0
+
+
+def cmd_grader(args) -> int:
+    from pathlib import Path
+
+    from . import grader
+
+    ev = _target(args)
+    if args.what == "export":
+        grader.export(ev, n=args.n, seed=args.seed, kind=args.kind, run_ids=args.run,
+                      purpose=args.purpose)
+        return 0
+    if not args.batch:
+        sys.exit("grader import needs --batch ID")
+    res = grader.import_labels(ev, args.batch, Path(args.file) if args.file else None)
+    return 1 if res["problems"] else 0
 
 
 def cmd_agreement(args) -> int:
@@ -1032,6 +1049,21 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--port", type=int, default=8765, help="port (default 8765; 0 picks a free one)")
     s.add_argument("--open", action="store_true", help="open it in the default browser")
     s.set_defaults(fn=cmd_serve)
+
+    s = sub.add_parser("grader", help="runs as packets for people outside the team to label, and their labels back")
+    s.add_argument("what", choices=["export", "import"])
+    s.add_argument("--n", type=int, help="export: how many runs to draw (default: all)")
+    s.add_argument("--seed", type=int, default=0, help="export: the draw's seed")
+    s.add_argument("--kind", choices=["live", "assessment", "gold"], default="live",
+                   help="export: live runs, or runs whose answer is settled (with a key)")
+    s.add_argument("--purpose", choices=["calibration", "candidate"],
+                   help="export, live: what the labels are for: holding the checks to people "
+                        "(calibration, the default) or grading a change (candidate, with --run for its runs)")
+    s.add_argument("--run", action="append",
+                   help="export: draw from these runs (default: baseline and latest candidate)")
+    s.add_argument("--batch", help="import: the batch id")
+    s.add_argument("--file", help="import: labels.jsonl (default: in the batch folder)")
+    s.set_defaults(fn=cmd_grader)
 
     s = sub.add_parser("replay", help="act as the agent and its hooks by replaying recorded runs (offline grading)")
     s.add_argument("action", choices=["run", "seed", "observe"])

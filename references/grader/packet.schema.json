@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aot-grader/packet@1",
+  "title": "One run to grade. Keys may be added within @1, never removed or renamed.",
+  "type": "object",
+  "required": ["schema", "packet_id", "batch_id", "standard", "request", "answer", "env", "evidence", "task"],
+  "properties": {
+    "schema": {"const": "aot-grader/packet@1"},
+    "packet_id": {"type": "string", "pattern": "^pk_[a-z0-9]{6,32}$"},
+    "batch_id": {"type": "string", "pattern": "^ba_[a-z0-9]{6,32}$"},
+    "standard": {"type": "object", "required": ["version", "rules", "body_md"], "properties": {
+      "version": {"type": "string"}, "body_md": {"type": "string"},
+      "rules": {"type": "array", "items": {"type": "object", "required": ["id", "says"]}}}},
+    "request": {"type": "object", "required": ["trigger"], "properties": {
+      "trigger": {"type": ["object", "null"]}, "inputs": {"type": "object"}, "followups": {"type": "array"}}},
+    "answer": {"type": "object", "required": ["text"], "properties": {"text": {"type": ["string", "null"]}, "attachments": {"type": "array"}}},
+    "env": {"type": "object", "required": ["kind", "start", "end", "views", "reference_docs"], "properties": {
+      "kind": {"const": "snapshot"}, "as_of": {"type": ["string", "null"]}, "start": {}, "end": {},
+      "views": {"type": "array", "items": {"type": "object", "required": ["id", "title", "renderer", "path"], "properties": {
+        "renderer": {"enum": ["table", "record", "document", "diff", "json"]}}}},
+      "reference_docs": {"type": "array", "items": {"type": "object", "required": ["title", "body_md"]}}}},
+    "evidence": {"type": "object", "required": ["steps"], "properties": {"steps": {"type": "array"}}},
+    "task": {"type": "object", "required": ["question"], "properties": {
+      "question": {"type": "string"}, "on_fail": {"type": "array"}, "always": {"type": "array"}}}
+  }
+}

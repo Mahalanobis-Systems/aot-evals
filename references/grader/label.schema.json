@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aot-grader/label@1",
+  "title": "One person's label on one packet. Keys may be added within @1, never removed or renamed.",
+  "type": "object",
+  "required": ["schema", "label_id", "packet_id", "grader", "verdict", "reason", "standard", "submitted_at", "kind"],
+  "properties": {
+    "schema": {"const": "aot-grader/label@1"},
+    "label_id": {"type": "string", "pattern": "^la_[a-z0-9]{6,32}$"},
+    "packet_id": {"type": "string", "pattern": "^pk_[a-z0-9]{6,32}$"},
+    "grader": {"type": "string", "pattern": "^g_[a-z0-9]{4,16}$", "description": "a pseudonym, never a name"},
+    "verdict": {"enum": ["pass", "fail", null], "description": "null only with unable"},
+    "unable": {"enum": ["missing_information", "broken_view", "outside_expertise", "conflict", "looks_private", null]},
+    "reason": {"type": "string"},
+    "answers": {"type": "object", "description": "question id -> option, for the questions the packet's task asks"},
+    "rules_failed": {"type": "array", "items": {"type": "string"}},
+    "first_error": {"type": ["object", "null"]},
+    "standard": {"type": "string"},
+    "started_at": {"type": "string"}, "submitted_at": {"type": "string"},
+    "active_seconds": {"type": ["number", "null"]},
+    "kind": {"enum": ["live", "overlap", "repeat", "gold", "assessment"]}
+  }
+}
